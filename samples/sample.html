@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Field Report</title>
+<style>
+body { font-family: "Liberation Serif"; font-size: 11pt; }
+h1 { text-align: center; font-size: 20pt; }
+p.author { text-align: center; font-style: italic; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #000; padding: 3px 6px; }
+pre { font-family: "Liberation Mono"; font-size: 9pt; }
+</style></head><body>
+<h1>Quarterly Field Report</h1>
+<p class="author">Prepared by the Operations Team, Harbour Office</p>
+<h2>1. Summary</h2>
+<p>This report covers the <b>four quarters</b> of the year. Orders rose from 12 thousand in the first quarter to
+24 thousand in the fourth, an increase of <i>100 percent</i>. The warehouse in the north handled most of the growth,
+while the coastal depot stayed flat because its loading dock was closed for repairs during the second quarter.</p>
+<h2>2. Priorities</h2>
+<ol>
+<li>Reopen the coastal loading dock before the spring season.</li>
+<li>Hire two more drivers for the northern route.</li>
+<li>Replace the label printers in the packing hall.</li>
+</ol>
+<p>Open risks noted by the team:</p>
+<ul>
+<li>Fuel prices may rise again.</li>
+<li>The new tracking software has not been tested at full load.</li>
+</ul>
+<h2>3. Orders by region</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<caption>Table 1: Orders by region and half-year (thousands).</caption>
+<tr><th rowspan="2">Region</th><th colspan="2">First half</th><th colspan="2">Second half</th></tr>
+<tr><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>
+<tr><td>North</td><td>7</td><td>11</td><td>9</td><td>15</td></tr>
+<tr><td>Coast</td><td>3</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>Inland</td><td>2</td><td>6</td><td>3</td><td>5</td></tr>
+</table>
+<h2 style="page-break-before: always">4. Trend</h2>
+<p>The chart below shows total orders for each quarter.</p>
+<p style="text-align:center"><img src="chart.png" width="400"></p>
+<p style="text-align:center"><i>Figure 1: Orders per quarter, all regions.</i></p>
+<p>The growth rate g between the first and last quarter follows from</p>
+<p style="text-align:center">g = (Q4 − Q1) / Q1 = (24 − 12) / 12 = 1.0</p>
+<h2>5. Data export</h2>
+<p>The figures were pulled from the order database with this query:</p>
+<pre>SELECT region, quarter, COUNT(*) AS orders
+FROM orders
+WHERE year = 2026
+GROUP BY region, quarter;</pre>
+<p>Questions about this report go to the operations desk.</p>
+</body></html>
